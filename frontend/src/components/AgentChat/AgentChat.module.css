@@ -1,0 +1,578 @@
+/* ===== Agent 对话页整体布局 ===== */
+.chatShell {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.chatShellMobile {
+  flex-direction: column;
+  gap: 0;
+}
+
+.sidePanel {
+  width: 260px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid rgba(5, 5, 5, 0.08);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chatPanel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid rgba(5, 5, 5, 0.08);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.08);
+  flex-shrink: 0;
+}
+
+.chatHeaderMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.chatHeaderTitle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ===== 会话列表 ===== */
+.sessionList {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sessionListToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+}
+
+.sessionListBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+
+.sessionGroup {
+  margin-bottom: 8px;
+}
+
+.sessionGroupLabel {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.35);
+  padding: 8px 8px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.sessionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px !important;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sessionItem:hover {
+  background: rgba(22, 119, 255, 0.06);
+}
+
+.sessionItemActive,
+.sessionItemActive:hover {
+  background: rgba(22, 119, 255, 0.12);
+}
+
+.sessionItemMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sessionItemPreview {
+  font-size: 11px;
+}
+
+.sessionItemTime {
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.sessionItemMore {
+  opacity: 0;
+  flex-shrink: 0;
+}
+
+.sessionItem:hover .sessionItemMore,
+.sessionItemActive .sessionItemMore {
+  opacity: 1;
+}
+
+/* ===== 消息流 ===== */
+.messageList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fafbfc;
+}
+
+.emptyWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bubbleRowUser,
+.bubbleRowAgent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.bubbleRowUser {
+  justify-content: flex-end;
+}
+
+.avatarUser,
+.avatarAgent {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  color: #fff;
+}
+
+.avatarUser {
+  background: #1677ff;
+}
+
+.avatarAgent {
+  background: #722ed1;
+}
+
+.bubble {
+  max-width: min(760px, 86%);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.bubbleUser {
+  background: #1677ff;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubbleAgent {
+  background: #fff;
+  border: 1px solid rgba(5, 5, 5, 0.08);
+  border-bottom-left-radius: 4px;
+}
+
+.bubbleText {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubbleFiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.bubbleTime {
+  margin-top: 4px;
+  font-size: 10px;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.bubbleMarkdown {
+  min-height: 12px;
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #1677ff;
+  animation: ohBlink 1s steps(2, start) infinite;
+}
+
+@keyframes ohBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.thinkingSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(5, 5, 5, 0.08);
+}
+
+.bubbleResult {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(5, 5, 5, 0.1);
+}
+
+/* ===== 多模板填报结果汇总表格（AG-02） ===== */
+.summaryTable {
+  margin-top: 4px;
+}
+
+.summaryHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+/* 一键导出 ZIP 按钮：推到汇总头右侧 */
+.summaryHeadAction {
+  margin-left: auto;
+}
+
+/* 汇总表操作列：三项操作不换行紧凑排布（预览 / 下载 / 确认） */
+.rowActions {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* 「预览」按钮：主色 link 形态，与默认按钮区分主操作语义 */
+.rowActionPreview {
+  padding-inline: 4px;
+}
+
+/* 表名单元格：表名 + 来源统计标签纵排 */
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bubbleFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ===== 单模板紧凑结果卡片（气泡内摘要，明细统一经「详情」弹窗查看） ===== */
+.compactResult {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid rgba(5, 5, 5, 0.1);
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.compactResultMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compactResultTitle {
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.compactResultTags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* 操作区（详情/下载/确认填报）：不换行紧凑排布 */
+.compactResultActions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* ===== 输入区 ===== */
+.inputArea {
+  border-top: 1px solid rgba(5, 5, 5, 0.08);
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.inputMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 输入区轻提示条（已选模板未挂载资料）：不喧宾夺主的 Info 行，非大 Alert */
+.inputHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #f0f7ff;
+  border: 1px solid #d6e8ff;
+  font-size: 12px;
+  color: #1c4d8f;
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sendBtn {
+  flex-shrink: 0;
+  height: 32px;
+}
+
+/* ===== 模板选择器 / 上传抽屉 ===== */
+/* 模板选择抽屉主体：纵向滚动仅作用于列表区（工具栏固定） */
+.selectorBody {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.selectorToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+  flex-shrink: 0;
+}
+
+.selectorList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.fillProgress {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(22, 119, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(22, 119, 255, 0.04);
+}
+
+.templateItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 16px !important;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.05);
+}
+
+.templateItemActive {
+  background: rgba(22, 119, 255, 0.07);
+}
+
+.templateItemMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.templateItemSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.selectorError {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #ff4d4f;
+}
+
+.uploadLimitTip {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  font-size: 12px;
+  color: #ad6800;
+}
+
+.uploadRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.uploadRowMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* 勾选框 + 文件名行（勾选语义：随下一条消息进入填报上下文） */
+.uploadRowTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* ===== 已解析资料选择器（ChatFileUpload「已解析资料」页签） ===== */
+.parsedPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parsedPickerToolbar {
+  display: flex;
+}
+
+.parsedRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.05);
+}
+
+.parsedRowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.parsedRowTitle {
+  max-width: 100%;
+  font-weight: 500;
+}
+
+.parsedPager {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.parsedTip {
+  font-size: 12px;
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 767px) {
+  .chatShellMobile {
+    height: 100%;
+  }
+
+  .chatPanel {
+    border-radius: 8px;
+  }
+
+  .messageList {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .bubble {
+    max-width: 92%;
+  }
+
+  .avatarUser,
+  .avatarAgent {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  /* 窄屏头部换行：标题行占满首行（避免被模型选择器/按钮挤成一字一行），
+     模型选择 + 刷新 + 思考过程换到第二行 */
+  .chatHeader {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .chatHeaderMain {
+    flex-basis: 100%;
+  }
+
+  /* 窄屏紧凑结果卡片：摘要与操作区纵向堆叠 */
+  .compactResult {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

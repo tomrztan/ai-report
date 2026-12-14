@@ -1,0 +1,377 @@
+/* ===== Web 桌面布局（Siemens iX 工业风） ===== */
+.shell {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ix-color-bg-page);
+}
+
+/* Web 深色工业导航：品牌深蓝底 + 1px 分界 */
+.sider {
+  width: 224px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ix-color-primary);
+  padding: 16px 12px;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ix-text-inverse);
+  font-size: 15px;
+  font-weight: var(--ix-font-weight-semibold);
+  padding: 4px 8px 16px;
+  line-height: 1.4;
+}
+
+/* Web 品牌图标用强调青点缀（仅 Web 侧栏作用域，不影响 H5 页头同名类） */
+.sider .brand :global(.anticon) {
+  color: var(--ix-color-accent);
+}
+
+/* ===== 桌面端（Electron）：DeepSeek Harness 式侧栏 ===== */
+/* 顶部「新会话」按钮（2026-10-21 缩窄：宽度收为内容宽度，不再通栏） */
+.newChatBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.newChatBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== 桌面端浅色侧栏（One UI × industrialkit 融合：柔和圆角 + 品牌青选中）=====
+ * 仅在 AppLayout 桌面分支叠加 siderDesktop 类；Web 深色侧栏不受影响。
+ * 保持 DeepSeek 式布局语义（新会话按钮位置、设置入口侧栏左下角），仅升级观感：
+ * 白底柔边、8px 控件圆角、浅青药丸选中态（One UI 触感）+ 清晰文字层级（工业信息结构）。 */
+.siderDesktop {
+  background: var(--oui-color-bg-surface);
+  border-right: 1px solid var(--oui-color-border-soft);
+}
+
+.siderDesktop .brand {
+  color: var(--oui-text-primary);
+  font-size: var(--oui-font-size-body);
+}
+
+.siderDesktop .brand :global(.anticon) {
+  color: var(--oui-color-primary);
+}
+
+/* 「新会话」：白底描边控件（One UI 8px 圆角），hover 转浅青底提示可发起会话 */
+.siderDesktop .newChatBtn {
+  background: var(--oui-color-bg-surface);
+  border: 1px solid var(--oui-color-border);
+  color: var(--oui-text-primary);
+  border-radius: var(--oui-radius-control);
+}
+
+.siderDesktop .newChatBtn:hover {
+  background: var(--oui-color-primary-bg);
+  border-color: var(--oui-color-primary);
+  color: var(--oui-color-primary-text);
+}
+
+.siderDesktop .menuItem {
+  color: var(--oui-text-secondary);
+  border-radius: var(--oui-radius-control);
+  font-size: var(--oui-font-size-body);
+}
+
+.siderDesktop .menuItem:hover {
+  background: var(--oui-color-bg-subtle);
+  color: var(--oui-text-primary);
+}
+
+/* 选中态：浅青药丸块面 + 文字级青（One UI 选中语义，与品牌青同源） */
+.siderDesktop .menuItemActive,
+.siderDesktop .menuItemActive:hover {
+  background: var(--oui-color-primary-bg);
+  color: var(--oui-color-primary-text);
+  font-weight: var(--oui-font-weight-medium);
+  border-left: none;
+}
+
+.siderDesktop .menuGroup {
+  border-top: 1px solid var(--oui-color-border-soft);
+}
+
+.siderDesktop .menuGroupLabel {
+  color: var(--oui-text-muted);
+}
+
+.siderDesktop .siderFooter {
+  border-top: 1px solid var(--oui-color-border-soft);
+}
+
+.siderDesktop .userChip {
+  background: var(--oui-color-bg-subtle);
+  color: var(--oui-text-secondary);
+  border-radius: var(--oui-radius-control);
+}
+
+.siderDesktop .userChip :global(.ant-btn) {
+  color: var(--oui-text-secondary);
+}
+
+.menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ix-text-inverse-secondary);
+  font-size: var(--ix-font-size-sm);
+  padding: 10px 12px;
+  border-radius: var(--ix-radius-xs);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menuItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ix-text-inverse);
+}
+
+/* Web 选中态：浅白底 + 强调青左指示条（iX 工业导航选中语义），仅作用于 Web 侧栏 */
+.sider:not(.siderDesktop) .menuItemActive,
+.sider:not(.siderDesktop) .menuItemActive:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--ix-color-accent);
+  color: var(--ix-text-inverse);
+  font-weight: var(--ix-font-weight-medium);
+}
+
+.menuGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.menuGroupLabel {
+  font-size: var(--ix-font-size-xs);
+  color: var(--ix-text-inverse-muted);
+  padding: 2px 12px 4px;
+  user-select: none;
+}
+
+.siderFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 12px;
+}
+
+/* 登录用户徽标（MT-B3）：用户名截断 + 退出登录 */
+.userChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--ix-radius-xs);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ix-text-inverse-secondary);
+}
+
+.userChip :global(.ant-btn) {
+  color: var(--ix-text-inverse-secondary);
+}
+
+.userName {
+  font-size: var(--ix-font-size-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 侧栏右侧主区纵向容器：承载水平页签条（NavTabs，仅 Web 分支）与内容区 */
+.mainArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.content > * {
+  flex-shrink: 0;
+}
+
+/* 根路由重定向等待态（MT-B3 B3-G1）：me/menu 返回前在内容区居中等待，避免过早重定向的竞态 */
+.redirectPending {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+/* ===== H5 移动布局（Samsung One UI 触感 + industrialkit 信息结构） ===== */
+/* One UI：柔和浅底 + 单一品牌青主色 + 大圆角块面 + 底部聚焦单手操作 */
+.mobileShell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--oui-color-bg-page);
+}
+
+/* One UI 大标题式顶栏：浅色表面 + 粗体大标题（旧深蓝页头 #001529 已替换） */
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oui-space-2);
+  padding: var(--oui-space-3) var(--oui-space-4);
+  padding-top: calc(var(--oui-space-3) + env(safe-area-inset-top));
+  background: var(--oui-color-bg-surface);
+  color: var(--oui-text-primary);
+  border-bottom: 1px solid var(--oui-color-border-soft);
+  flex-shrink: 0;
+}
+
+/* 顶栏标题（复用 .brand 基类，此处按 One UI 大标题覆写：复位内边距 + 粗体大字号） */
+.mobileHeader .brand {
+  color: var(--oui-text-primary);
+  font-size: var(--oui-font-size-title);
+  font-weight: var(--oui-font-weight-bold);
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobileHeader .brand :global(.anticon) {
+  color: var(--oui-color-primary);
+}
+
+.mobileMain {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--oui-space-4);
+  padding-bottom: var(--oui-space-6);
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobileMain > * {
+  flex-shrink: 0;
+}
+
+/* 底部导航：白面 + 柔边 + 上投影，安全区下探；选中项呈浅青药丸块面 */
+.mobileNav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--oui-space-1);
+  min-height: var(--oui-nav-height);
+  background: var(--oui-color-bg-surface);
+  border-top: 1px solid var(--oui-color-border-soft);
+  box-shadow: var(--oui-shadow-nav);
+  padding: var(--oui-space-1) var(--oui-space-2) calc(var(--oui-space-1) + env(safe-area-inset-bottom));
+  flex-shrink: 0;
+}
+
+/* 导航项：≥44px 触控目标（One UI 单手操作），大圆角承载选中药丸 */
+.navBtn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--oui-touch-target);
+  border: none;
+  background: transparent;
+  border-radius: var(--oui-nav-pill-radius);
+  font-size: var(--oui-font-size-caption);
+  color: var(--oui-text-muted);
+  padding: var(--oui-space-2) var(--oui-space-1);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navBtn :global(.anticon) {
+  font-size: var(--oui-nav-icon-size);
+}
+
+/* 选中态：浅青药丸块面 + 文字级青（One UI 选中语义） */
+.navBtnActive {
+  background: var(--oui-color-primary-bg);
+  color: var(--oui-color-primary-text);
+  font-weight: var(--oui-font-weight-medium);
+}
+
+/* 「更多」抽屉网格：One UI 大圆角卡片（industrialkit 操作分组语义） */
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--oui-space-3);
+}
+
+.moreItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oui-space-2);
+  min-height: 76px;
+  border: 1px solid var(--oui-color-border-soft);
+  background: var(--oui-color-bg-surface);
+  border-radius: var(--oui-radius-card);
+  padding: var(--oui-space-4) var(--oui-space-1);
+  font-size: var(--oui-font-size-caption);
+  color: var(--oui-text-secondary);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.moreItem:hover,
+.moreItem:active {
+  background: var(--oui-color-bg-subtle);
+  border-color: var(--oui-color-border);
+}
+
+.moreItem :global(.anticon) {
+  font-size: var(--oui-nav-icon-size);
+  color: var(--oui-color-primary);
+}

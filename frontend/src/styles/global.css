@@ -1,0 +1,170 @@
+@import './tokens.css';
+
+/*
+ * 兼容别名：保持既有 --oh-* 变量名不变、更新取值到 iX 令牌体系，
+ * 所有历史引用方（Markdown 渲染等）自动生效。
+ */
+:root {
+  --oh-primary: var(--ix-color-accent);
+  --oh-bg-page: var(--ix-color-bg-page);
+  --oh-border: var(--ix-color-border);
+  --oh-text-secondary: var(--ix-text-secondary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ix-font-family);
+  -webkit-font-smoothing: antialiased;
+  background: var(--oh-bg-page);
+  color: var(--ix-text-primary);
+}
+
+/* Markdown 流式渲染基础样式 */
+.oh-markdown {
+  font-size: var(--ix-font-size-sm);
+  line-height: var(--ix-line-height-lg);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.oh-markdown p {
+  margin: 0 0 8px;
+}
+
+.oh-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.oh-markdown h1,
+.oh-markdown h2,
+.oh-markdown h3,
+.oh-markdown h4 {
+  margin: 12px 0 8px;
+  font-size: 14px;
+  font-weight: var(--ix-font-weight-semibold);
+  color: var(--ix-text-primary);
+}
+
+.oh-markdown ul,
+.oh-markdown ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.oh-markdown table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.oh-markdown th,
+.oh-markdown td {
+  border: 1px solid var(--oh-border);
+  padding: 4px 10px;
+  font-size: var(--ix-font-size-xs);
+  text-align: left;
+}
+
+.oh-markdown th {
+  background: var(--ix-color-bg-subtle);
+  color: var(--ix-text-secondary);
+  font-weight: var(--ix-font-weight-semibold);
+}
+
+.oh-markdown code {
+  background: var(--ix-color-bg-subtle);
+  border: 1px solid var(--ix-color-border-soft);
+  padding: 1px 5px;
+  border-radius: var(--ix-radius-xs);
+  font-size: var(--ix-font-size-xs);
+  font-family: var(--ix-font-family-mono);
+}
+
+.oh-markdown pre {
+  background: var(--ix-color-bg-subtle);
+  border: 1px solid var(--ix-color-border-soft);
+  padding: 12px;
+  border-radius: var(--ix-radius-md);
+  overflow-x: auto;
+}
+
+.oh-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.oh-markdown blockquote {
+  margin: 8px 0;
+  padding: 2px 12px;
+  border-left: 3px solid var(--oh-primary);
+  color: var(--oh-text-secondary);
+}
+
+/* 通用滚动条（工业风：细、方正、弱对比） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ix-color-border-strong);
+  border-radius: var(--ix-radius-xs);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ix-text-muted);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/*
+ * ===== H5（<768px）One UI 触感适配 =====
+ * 移动端放宽 Markdown 字号行高（One UI 阅读舒适度），表格/代码块留白同步放宽；
+ * 细滚动条在触屏无意义，隐藏以贴合 One UI 无边框触感。
+ */
+@media (max-width: 767px) {
+  .oh-markdown {
+    font-size: var(--oui-font-size-body);
+    line-height: 1.75;
+  }
+
+  .oh-markdown h1,
+  .oh-markdown h2,
+  .oh-markdown h3,
+  .oh-markdown h4 {
+    font-size: var(--oui-font-size-body);
+    margin: var(--oui-space-4) 0 var(--oui-space-2);
+  }
+
+  .oh-markdown th,
+  .oh-markdown td {
+    padding: var(--oui-space-2) var(--oui-space-3);
+    font-size: var(--oui-font-size-body);
+  }
+
+  .oh-markdown pre {
+    padding: var(--oui-space-3);
+    border-radius: var(--oui-radius-control);
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}

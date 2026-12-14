@@ -1,0 +1,20 @@
+D:\AI\project\ai-report\backend\app\models\intelligence.py:85: SAWarning: Setting passive_deletes on relationship() while also setting viewonly=True does not make sense, as a viewonly=True relationship does not perform persistence operations. This configuration may raise an error in a future release.
+  thinking_records: Mapped[list["ThinkingRecord"]] = relationship(
+D:\AI\project\ai-report\backend\app\models\ops.py:67: SAWarning: Setting passive_deletes on relationship() while also setting viewonly=True does not make sense, as a viewonly=True relationship does not perform persistence operations. This configuration may raise an error in a future release.
+  annotations: Mapped[list["Annotation"]] = relationship(
+D:\AI\project\ai-report\backend\app\schemas\business.py:46: UserWarning: Field name "schema_json" in "TemplateCreate" shadows an attribute in parent "BaseModel"
+  class TemplateCreate(BaseModel):
+D:\AI\project\ai-report\backend\app\schemas\business.py:64: UserWarning: Field name "schema_json" in "TemplateUpdate" shadows an attribute in parent "BaseModel"
+  class TemplateUpdate(BaseModel):
+2026-09-16 00:54:55,135 | WARNING | app.main | trace_id=- | cors_wildcard_ignored_use_explicit_origins | fallback=['http://localhost:5173']
+2026-09-16 00:54:55,313 | INFO | app.main | trace_id=- | application_created | version=0.1.0 | auth_enabled=False | cors_origins=['http://localhost:5173']
+INFO:     Started server process [33468]
+INFO:     Waiting for application startup.
+2026-09-16 00:54:55,314 | INFO | app.api.middleware | trace_id=- | application_starting | version=0.1.0 | llm_mode=mock
+2026-09-16 00:54:55,342 | INFO | app.db | trace_id=- | database_engine_created | dialect=postgresql
+2026-09-16 00:54:56,186 | INFO | app.db | trace_id=- | database_schema_ready | dialect=postgresql
+2026-09-16 00:54:56,186 | ERROR | app.api.middleware | trace_id=- | seed_failed | error=No module named 'app.seeds'
+2026-09-16 00:54:56,235 | INFO | app.core.vector_store | trace_id=- | vector_store_ready | mode=local
+2026-09-16 00:54:56,235 | INFO | app.api.middleware | trace_id=- | vector_store_mode | mode=local
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)

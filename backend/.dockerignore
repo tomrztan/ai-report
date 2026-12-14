@@ -1,0 +1,24 @@
+# 凭证与本地配置一律不入镜像（安全红线：密钥只经运行时环境变量注入）
+.env
+.env.*
+!.env.example
+
+# Python 运行产物
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# 本地数据（由 compose 卷挂载提供持久化）
+data/
+*.db
+*.sqlite3
+
+# 版本库与文档
+.git/
+.gitignore

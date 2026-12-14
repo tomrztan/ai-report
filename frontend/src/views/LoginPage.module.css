@@ -1,0 +1,43 @@
+/* 登录页（MT-B3）：全屏居中卡片 */
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #001529 0%, #1677ff 160%);
+  padding: 24px;
+}
+
+.card {
+  width: 380px;
+  max-width: 100%;
+  box-shadow: 0 12px 32px rgba(0, 21, 41, 0.25);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.brandIcon {
+  font-size: 32px;
+  color: #1677ff;
+}
+
+.brandTitle {
+  margin: 0;
+}
+
+.error {
+  margin-bottom: 16px;
+}
+
+.hint {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  text-align: center;
+}

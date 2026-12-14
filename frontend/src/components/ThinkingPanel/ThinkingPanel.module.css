@@ -1,0 +1,233 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.historyBar {
+  display: flex;
+  justify-content: center;
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* 步骤区撑满剩余空间并内部滚动，历史记录入口稳定固定在弹窗最底部 */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-y: auto;
+}
+
+/* ===== phase 分组（七阶段 + 其他） ===== */
+.phaseGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phaseHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 0;
+}
+
+.phaseTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.3px;
+}
+
+.phaseCount {
+  margin-left: auto;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.phaseSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step {
+  border: 1px solid rgba(5, 5, 5, 0.1);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.step_pending {
+  opacity: 0.6;
+}
+
+.step_running {
+  border-color: #1677ff;
+  background: rgba(22, 119, 255, 0.04);
+}
+
+.step_failed {
+  border-color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.04);
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+}
+
+.stepHead:disabled {
+  cursor: default;
+}
+
+.stepIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.iconOk {
+  color: #52c41a;
+}
+
+.iconFail {
+  color: #ff4d4f;
+}
+
+.iconRunning {
+  color: #1677ff;
+}
+
+.iconPending {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+}
+
+.iconPending em {
+  font-style: normal;
+  font-size: 10px;
+}
+
+.stepTitle {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.88);
+  flex-shrink: 0;
+}
+
+/* 执行角色（worker 标识）次要文本 */
+.stepAgent {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.4);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 工具标识 Tag（蓝色区分节点级步骤） */
+.stepTool {
+  margin-inline-end: 0;
+  flex-shrink: 0;
+  font-size: 11px;
+  line-height: 16px;
+  padding-inline: 6px;
+}
+
+.stepDesc {
+  flex: 1;
+  min-width: 0;
+  color: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepDuration {
+  margin-inline-end: 0;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.arrowOpen {
+  transform: rotate(90deg);
+}
+
+.arrowPlaceholder {
+  width: 11px;
+  flex-shrink: 0;
+}
+
+.stepBody {
+  border-top: 1px dashed rgba(5, 5, 5, 0.08);
+  padding: 8px 12px 10px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stepDetail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.metaRow {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.metaLabel {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 767px) {
+  .stepDesc {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}

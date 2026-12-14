@@ -1,0 +1,296 @@
+.preview {
+  border: 1px solid rgba(5, 5, 5, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.previewBody {
+  max-height: 460px;
+  overflow: auto;
+  border: 1px dashed rgba(5, 5, 5, 0.1);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* 预览收起占位（完整视图「收起」按钮）：轻提示替代整个表单体 */
+.collapsedTip {
+  border: 1px dashed rgba(5, 5, 5, 0.1);
+  border-radius: 8px;
+  padding: 14px 10px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.previewMeta {
+  border-top: 1px dashed rgba(5, 5, 5, 0.08);
+  padding-top: 8px;
+}
+
+.previewActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jsonView {
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ===== Schema 渲染 ===== */
+.schema {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.fieldRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  padding: 3px 0;
+  border-bottom: 1px dotted rgba(5, 5, 5, 0.06);
+}
+
+.fieldLabel {
+  flex: 0 0 132px;
+  color: rgba(0, 0, 0, 0.55);
+  text-align: right;
+}
+
+.required {
+  color: #ff4d4f;
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.hintIcon {
+  margin-left: 4px;
+  color: rgba(0, 0, 0, 0.4);
+  cursor: help;
+}
+
+.fieldValue {
+  color: rgba(0, 0, 0, 0.88);
+  flex: 1;
+  min-width: 0;
+}
+
+.fieldValueMissing {
+  color: #faad14;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.fieldType {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ===== QL-06 证据透明化（字段级证据标识 / 引文 Popover）===== */
+.evidenceVerified {
+  margin-left: 6px;
+  color: #52c41a;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.evidenceUnverified {
+  margin-left: 6px;
+  color: #faad14;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.evidenceQuote {
+  margin: 0;
+  max-height: 180px;
+  max-width: 320px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.evidenceQuoteEmpty {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* ===== QL-06 待补清单面板 ===== */
+.pendingPanel {
+  border: 1px dashed rgba(250, 173, 20, 0.45);
+  border-radius: 8px;
+  padding: 2px 10px;
+}
+
+/* 面板标题警告色图标（Q3：原内联样式迁移） */
+.pendingIcon {
+  color: #faad14;
+}
+
+/* 面板标题副文案（Q3：原内联样式迁移） */
+.pendingHint {
+  font-size: 12px;
+}
+
+.pendingList {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.pendingActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+
+.tableBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tableTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.tableEmpty {
+  border: 1px dashed rgba(5, 5, 5, 0.12);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.cell {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.cellMissing {
+  color: #faad14;
+  font-size: 12px;
+}
+
+/* ===== 填报统计面板 / 编辑态 ===== */
+.fillPanel {
+  border: 1px dashed rgba(5, 5, 5, 0.12);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fillList {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.fillUploadArea {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px dotted rgba(5, 5, 5, 0.1);
+  padding-top: 8px;
+}
+
+.fillMaterialList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.fillMaterialRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.editActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .previewBody {
+    max-height: 320px;
+  }
+
+  .fieldRow {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+  }
+
+  .fieldLabel {
+    flex: none;
+    text-align: left;
+  }
+}

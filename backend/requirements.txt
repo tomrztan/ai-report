@@ -1,0 +1,47 @@
+# =============================================================================
+# 职业卫生智能管理系统 —— 后端依赖（Python 3.10+）
+# 说明：
+#   * 「核心依赖」为启动与测试必需；
+#   * 「P0 业务依赖」为功能完整性依赖（PDF / Office / 解析），缺失时对应功能降级并明确提示，
+#     不会导致服务启动失败（延迟导入见 app/core/pdf_renderer.py、app/services/material_service.py）；
+#   * 「可选依赖」为生产增强项。
+# =============================================================================
+
+# ---- 核心依赖 -------------------------------------------------------------
+fastapi>=0.110,<1.0
+starlette>=0.46,<1.0       # 显式锁定：fastapi 未声明上界，starlette 1.x 的 UploadFile 类拆分会导致 multipart 上传误判为空（40001）
+uvicorn[standard]>=0.27
+pydantic>=2.6
+pydantic-settings>=2.2
+SQLAlchemy[asyncio]>=2.0.25
+aiosqlite>=0.19            # 开发 / 集成测试（sqlite）
+asyncpg>=0.29              # 生产 PostgreSQL
+httpx>=0.26
+python-multipart>=0.0.9    # 文件上传
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# ---- P0 业务依赖（DP-01 / RO-01 / RT-02）----------------------------------
+pdfplumber>=0.10           # PDF 解析
+pypdfium2>=4.0             # PDF 页面光栅化（扫描件 PDF OCR 回退，阶段二批次①；纯 pip 无系统依赖，缺失时跳过 OCR 回退走现状失败路径）
+python-docx>=1.1           # Word 解析与模板导入 / P1 RO-02 docx 导出
+openpyxl>=3.1              # Excel 解析 / P1 RO-02 xlsx 导出
+weasyprint>=61             # PDF 渲染（Windows 需配置 PDF_FONT_FILES，见 README）
+PyYAML>=6.0
+
+# ---- P1 业务依赖（RO-02 多格式导出 / RO-03 图表自动生成）-------------------
+matplotlib>=3.7            # 服务端图表渲染（Agg 后端，缺失时图表降级跳过，不阻断报告生成）
+pillow>=10.0               # 图表产物尺寸读取（可选，缺失时 image_width/height 留空）
+
+# ---- 可选依赖（按需启用，缺失时功能自动降级）-------------------------------
+# chromadb>=0.4            # 向量库（VECTOR_DB_TYPE=chroma）
+pymilvus>=2.4              # 向量库（VECTOR_DB_TYPE=milvus / auto+VECTOR_DB_URL；缺失时降级本地实现）
+minio>=7.2                 # 对象存储（STORAGE_BACKEND=minio；缺失时退化为纯本地存储）
+alembic>=1.13              # 数据库迁移（生产/Docker 入口脚本执行 alembic upgrade head）
+# paddleocr>=2.7           # 图片 OCR
+# easyocr>=1.7             # 图片 OCR（备选）
+# openai-whisper>=20231117 # 音频/视频转写
+# langgraph>=0.2           # 可选依赖（默认不安装）：LANGGRAPH_BRIDGE_ENABLED=true 时启用状态图 LangGraph 原生执行（A3 桥接）；未安装/构建失败自动 WARNING 回退内置执行器（语义一致），不强装
+# redis>=5.0               # 缓存 / 分布式锁
+# python-magic>=0.4.27     # 上传文件真实类型识别（S7；缺失时降级为扩展名+文件头签名表+大小校验，Windows 需 libmagic）
+neo4j

@@ -1,0 +1,29 @@
+/* 检测任务列表（TaskListPage）局部样式 */
+
+/* 筛选区：桌面定宽、窄屏全宽堆叠 */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters .search {
+  width: 240px;
+}
+
+.filters .select {
+  width: 150px;
+}
+
+.filters .industry {
+  width: 160px;
+}
+
+@media (max-width: 767px) {
+  .filters .search,
+  .filters .select,
+  .filters .industry {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

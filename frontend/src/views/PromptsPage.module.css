@@ -1,0 +1,23 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.code {
+  font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.codeBox {
+  margin: 8px 0 0;
+  padding: 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(5, 5, 5, 0.06);
+  font-size: 12px;
+  height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

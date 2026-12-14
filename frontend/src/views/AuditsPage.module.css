@@ -1,0 +1,28 @@
+.statCard :global(.ant-card-body) {
+  padding-bottom: 12px;
+}
+
+.strategyRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.distributionRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.distributionItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.confidenceFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

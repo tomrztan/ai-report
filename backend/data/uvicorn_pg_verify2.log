@@ -1,0 +1,216 @@
+D:\AI\project\ai-report\backend\app\models\intelligence.py:85: SAWarning: Setting passive_deletes on relationship() while also setting viewonly=True does not make sense, as a viewonly=True relationship does not perform persistence operations. This configuration may raise an error in a future release.
+  thinking_records: Mapped[list["ThinkingRecord"]] = relationship(
+D:\AI\project\ai-report\backend\app\models\ops.py:67: SAWarning: Setting passive_deletes on relationship() while also setting viewonly=True does not make sense, as a viewonly=True relationship does not perform persistence operations. This configuration may raise an error in a future release.
+  annotations: Mapped[list["Annotation"]] = relationship(
+D:\AI\project\ai-report\backend\app\schemas\business.py:46: UserWarning: Field name "schema_json" in "TemplateCreate" shadows an attribute in parent "BaseModel"
+  class TemplateCreate(BaseModel):
+D:\AI\project\ai-report\backend\app\schemas\business.py:64: UserWarning: Field name "schema_json" in "TemplateUpdate" shadows an attribute in parent "BaseModel"
+  class TemplateUpdate(BaseModel):
+2026-09-16 00:55:48,257 | WARNING | app.main | trace_id=- | cors_wildcard_ignored_use_explicit_origins | fallback=['http://localhost:5173']
+2026-09-16 00:55:48,434 | INFO | app.main | trace_id=- | application_created | version=0.1.0 | auth_enabled=False | cors_origins=['http://localhost:5173']
+INFO:     Started server process [32672]
+INFO:     Waiting for application startup.
+2026-09-16 00:55:48,435 | INFO | app.api.middleware | trace_id=- | application_starting | version=0.1.0 | llm_mode=mock
+2026-09-16 00:55:48,465 | INFO | app.db | trace_id=- | database_engine_created | dialect=postgresql
+2026-09-16 00:55:49,415 | INFO | app.db | trace_id=- | database_schema_ready | dialect=postgresql
+2026-09-16 00:55:49,638 | INFO | seeds.runner | trace_id=- | seed_templates_done | created=0 | skipped=5
+2026-09-16 00:55:50,026 | INFO | seeds.c331_templates | trace_id=- | c331_templates_built | count=10
+2026-09-16 00:55:50,242 | INFO | seeds.runner | trace_id=- | seed_c331_templates_done | created=0 | skipped=10
+2026-09-16 00:55:50,359 | INFO | seeds.runner | trace_id=- | seed_prompts_done | created=0 | skipped=5
+2026-09-16 00:55:53,596 | INFO | seeds.runner | trace_id=- | seed_standard_limits_done | created=0 | skipped=163
+2026-09-16 00:55:53,858 | INFO | seeds.runner | trace_id=- | seed_archive_checklist_done | created=0 | skipped=12
+2026-09-16 00:55:55,822 | INFO | seeds.runner | trace_id=- | seed_template_versions_done | created=0 | skipped=45
+2026-09-16 00:55:55,976 | INFO | seeds.runner | trace_id=- | seed_model_baseline_done | created=0 | skipped=5
+2026-09-16 00:55:56,030 | INFO | app.core.vector_store | trace_id=- | vector_store_ready | mode=local
+2026-09-16 00:55:56,030 | INFO | app.api.middleware | trace_id=- | vector_store_mode | mode=local
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 00:56:27,224 | INFO | app.api.middleware | trace_id=f6eae380c1e3437a8c240486f5526981 | http_access | method=GET | path=/health | status=200 | duration_ms=220.8
+INFO:     127.0.0.1:56827 - "GET /health HTTP/1.1" 200 OK
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:01:18,744 | INFO | app.api.middleware | trace_id=27ead482c69747a1adf257fae93200c8 | http_access | method=GET | path=/health | status=200 | duration_ms=181.6
+INFO:     127.0.0.1:57024 - "GET /health HTTP/1.1" 200 OK
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:01:23,830 | INFO | app.api.middleware | trace_id=b03983b1dd2e45d1ada71bb1dfe5f29f | http_access | method=GET | path=/health | status=200 | duration_ms=125.5
+INFO:     127.0.0.1:57026 - "GET /health HTTP/1.1" 200 OK
+2026-09-16 01:01:23,960 | INFO | app.api.middleware | trace_id=9762a05e0db646429f33f964d2776879 | http_access | method=GET | path=/api/detection-tasks | status=200 | duration_ms=127.8
+INFO:     127.0.0.1:57026 - "GET /api/detection-tasks?page=1&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:24,140 | INFO | app.api.middleware | trace_id=ae83a51fc56d4638a5ba48ab56010220 | http_access | method=GET | path=/api/detection-tasks | status=200 | duration_ms=177.6
+INFO:     127.0.0.1:57026 - "GET /api/detection-tasks?page=2&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:24,267 | INFO | app.api.middleware | trace_id=b8dd35d04d36409ba5a924f3d67caeb6 | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=125.8
+INFO:     127.0.0.1:57026 - "GET /api/logs/llm?page=1&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:24,625 | INFO | app.api.middleware | trace_id=f1d0c190ba3344128e0beae38c5beb27 | http_access | method=GET | path=/api/logs/agent | status=200 | duration_ms=136.5
+INFO:     127.0.0.1:57026 - "GET /api/logs/agent?trace_id=003c397f-84c1-5d99-ba30-3b2dbf8f8cfe&page=1&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:24,807 | INFO | app.api.middleware | trace_id=0377201da86c4d7ca0cc609771c7cafe | http_access | method=GET | path=/api/logs/trace/003c397f-84c1-5d99-ba30-3b2dbf8f8cfe | status=200 | duration_ms=180.2
+INFO:     127.0.0.1:57026 - "GET /api/logs/trace/003c397f-84c1-5d99-ba30-3b2dbf8f8cfe HTTP/1.1" 200 OK
+2026-09-16 01:01:24,971 | INFO | app.api.middleware | trace_id=e7a2d09d079c4166bf66f0fadddacf13 | http_access | method=GET | path=/api/audits/stats | status=200 | duration_ms=163.0
+INFO:     127.0.0.1:57026 - "GET /api/audits/stats HTTP/1.1" 200 OK
+2026-09-16 01:01:25,109 | INFO | app.api.middleware | trace_id=9938a5a90725463ba8b687106ef5f5a3 | http_access | method=GET | path=/api/templates | status=200 | duration_ms=136.4
+INFO:     127.0.0.1:57026 - "GET /api/templates?page=1&page_size=10 HTTP/1.1" 200 OK
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:01:25,353 | INFO | app.api.middleware | trace_id=130bf27ea90c4b6c8c3255341161a738 | http_access | method=GET | path=/health | status=200 | duration_ms=19418.5
+2026-09-16 01:01:25,357 | INFO | app.api.middleware | trace_id=e7542fee5f2847a8b84d5d2d5eef0659 | http_access | method=GET | path=/api/standards | status=200 | duration_ms=245.2
+INFO:     127.0.0.1:57026 - "GET /api/standards?keyword=GBZ&page=1&page_size=10 HTTP/1.1" 200 OK
+2026-09-16 01:01:25,588 | INFO | app.api.middleware | trace_id=dcb6f8a60f3342e5be04c39ec213d85e | http_access | method=GET | path=/api/templates/6383949d-aca8-448e-8645-360cc950a5ad | status=200 | duration_ms=230.2
+INFO:     127.0.0.1:57026 - "GET /api/templates/6383949d-aca8-448e-8645-360cc950a5ad HTTP/1.1" 200 OK
+2026-09-16 01:01:26,030 | INFO | app.services.llm_extract_service | trace_id=c1a00f0c621d490890899c20f918cfc2 | llm_extract_done | values=0 | tables=0 | provider=default | mode=text
+2026-09-16 01:01:26,031 | INFO | app.services.confidence_service | trace_id=c1a00f0c621d490890899c20f918cfc2 | confidence_computed | score=0.855 strategy=sampling_review missing=2
+2026-09-16 01:01:26,147 | INFO | app.services.form_generation_service | trace_id=c1a00f0c621d490890899c20f918cfc2 | template_filled | template_id=6383949d-aca8-448e-8645-360cc950a5ad | result_id=4812dc5d-d971-4d6f-8e6b-a16bb387c2fe | confidence=0.855 | strategy=sampling_review
+2026-09-16 01:01:26,171 | INFO | app.api.middleware | trace_id=c1a00f0c621d490890899c20f918cfc2 | http_access | method=POST | path=/api/templates/6383949d-aca8-448e-8645-360cc950a5ad/fill | status=200 | duration_ms=580.9
+INFO:     127.0.0.1:57026 - "POST /api/templates/6383949d-aca8-448e-8645-360cc950a5ad/fill HTTP/1.1" 200 OK
+2026-09-16 01:01:26,405 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_created | report_id=d1c6df1c-8564-4f7a-ae3c-1e628e655e5f | type=detection_report | format=pdf
+2026-09-16 01:01:26,489 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_batch_item_created | task_id=53eb3db8-92ff-57fa-b988-ca70c56702e8 | report_id=d1c6df1c-8564-4f7a-ae3c-1e628e655e5f
+2026-09-16 01:01:26,550 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_created | report_id=ccbaf3fd-d221-4337-82ab-1450aa186de9 | type=detection_report | format=pdf
+2026-09-16 01:01:26,601 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_batch_item_created | task_id=2c7027f6-1ae9-5991-85c7-08e68ce667e3 | report_id=ccbaf3fd-d221-4337-82ab-1450aa186de9
+2026-09-16 01:01:26,601 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_batch_created | total=2 | ok=2 | failed=0
+2026-09-16 01:01:26,622 | INFO | app.api.middleware | trace_id=4d388f045f03424681688a1b93e64ad3 | http_access | method=POST | path=/api/reports/batch | status=200 | duration_ms=448.9
+INFO:     127.0.0.1:57026 - "POST /api/reports/batch HTTP/1.1" 200 OK
+2026-09-16 01:01:26,759 | WARNING | app.api.routes.reports | trace_id=7033e60e398b4445968e39eb7d38681d | report_compliance_summary_failed | error=name 'compliance_service' is not defined
+2026-09-16 01:01:26,759 | INFO | app.api.middleware | trace_id=7033e60e398b4445968e39eb7d38681d | http_access | method=GET | path=/api/reports/d1c6df1c-8564-4f7a-ae3c-1e628e655e5f | status=200 | duration_ms=136.0
+INFO:     127.0.0.1:57026 - "GET /api/reports/d1c6df1c-8564-4f7a-ae3c-1e628e655e5f HTTP/1.1" 200 OK
+2026-09-16 01:01:26,885 | INFO | app.services.compliance_service | trace_id=4d388f045f03424681688a1b93e64ad3 | compliance_checked | report_id=ccbaf3fd-d221-4337-82ab-1450aa186de9 | task_id=2c7027f6-1ae9-5991-85c7-08e68ce667e3 | passed=False | types=['content', 'signature'] | persisted=False
+2026-09-16 01:01:26,978 | INFO | app.services.compliance_service | trace_id=4d388f045f03424681688a1b93e64ad3 | compliance_checked | report_id=d1c6df1c-8564-4f7a-ae3c-1e628e655e5f | task_id=53eb3db8-92ff-57fa-b988-ca70c56702e8 | passed=False | types=['content', 'signature'] | persisted=False
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:01:26,999 | WARNING | app.core.pdf_renderer | trace_id=4d388f045f03424681688a1b93e64ad3 | pdf_renderer_fallback | reason=cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+2026-09-16 01:01:27,000 | INFO | app.core.pdf_renderer | trace_id=4d388f045f03424681688a1b93e64ad3 | pdf_rendered_by_fallback | path=./data/reports\ccbaf3fd-d221-4337-82ab-1450aa186de9.pdf | lines=36
+2026-09-16 01:01:27,053 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_generated | report_id=ccbaf3fd-d221-4337-82ab-1450aa186de9 | format=pdf | renderer=fallback | size=1876
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:01:27,089 | WARNING | app.core.pdf_renderer | trace_id=4d388f045f03424681688a1b93e64ad3 | pdf_renderer_fallback | reason=cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+2026-09-16 01:01:27,089 | INFO | app.core.pdf_renderer | trace_id=4d388f045f03424681688a1b93e64ad3 | pdf_rendered_by_fallback | path=./data/reports\d1c6df1c-8564-4f7a-ae3c-1e628e655e5f.pdf | lines=36
+2026-09-16 01:01:27,132 | INFO | app.services.report_service | trace_id=4d388f045f03424681688a1b93e64ad3 | report_generated | report_id=d1c6df1c-8564-4f7a-ae3c-1e628e655e5f | format=pdf | renderer=fallback | size=1866
+2026-09-16 01:01:28,863 | WARNING | app.api.routes.reports | trace_id=b89d7fe5efd04492be9a78fcaf72fd39 | report_compliance_summary_failed | error=name 'compliance_service' is not defined
+2026-09-16 01:01:28,863 | INFO | app.api.middleware | trace_id=b89d7fe5efd04492be9a78fcaf72fd39 | http_access | method=GET | path=/api/reports/d1c6df1c-8564-4f7a-ae3c-1e628e655e5f | status=200 | duration_ms=102.3
+INFO:     127.0.0.1:57026 - "GET /api/reports/d1c6df1c-8564-4f7a-ae3c-1e628e655e5f HTTP/1.1" 200 OK
+2026-09-16 01:01:29,037 | INFO | app.core.export_renderer | trace_id=d0d721785b36456792d49d1799f0a5c4 | xlsx_rendered | path=./data/reports\4812dc5d-d971-4d6f-8e6b-a16bb387c2fe.xlsx
+2026-09-16 01:01:29,047 | INFO | app.api.middleware | trace_id=d0d721785b36456792d49d1799f0a5c4 | http_access | method=GET | path=/api/ai-results/4812dc5d-d971-4d6f-8e6b-a16bb387c2fe/download | status=200 | duration_ms=181.9
+INFO:     127.0.0.1:57026 - "GET /api/ai-results/4812dc5d-d971-4d6f-8e6b-a16bb387c2fe/download?format=xlsx HTTP/1.1" 200 OK
+2026-09-16 01:01:41,174 | INFO | app.api.middleware | trace_id=64ecc3e695794239b8e5fe048507d1e1 | http_access | method=GET | path=/api/audits/stats | status=200 | duration_ms=237.4
+INFO:     127.0.0.1:57043 - "GET /api/audits/stats HTTP/1.1" 200 OK
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:01:57,809 | INFO | app.api.middleware | trace_id=0854cd3fe94e4731b0472bbcc3935144 | http_access | method=GET | path=/health | status=200 | duration_ms=180.6
+INFO:     127.0.0.1:57080 - "GET /health HTTP/1.1" 200 OK
+2026-09-16 01:01:57,979 | INFO | app.api.middleware | trace_id=80459f27d14d4c419026b100fb5ef6f6 | http_access | method=GET | path=/api/detection-tasks | status=200 | duration_ms=169.0
+INFO:     127.0.0.1:57080 - "GET /api/detection-tasks?page=1&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:58,165 | INFO | app.api.middleware | trace_id=6caf1254db2840c3a0c7ce925ddb666e | http_access | method=GET | path=/api/detection-tasks | status=200 | duration_ms=184.2
+INFO:     127.0.0.1:57080 - "GET /api/detection-tasks?page=2&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:58,361 | INFO | app.api.middleware | trace_id=91cc8dec8f0940f7b47558d3b7062d11 | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=193.8
+INFO:     127.0.0.1:57080 - "GET /api/logs/llm?page=1&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:58,769 | INFO | app.api.middleware | trace_id=5b20050466774927bd613a100cf9ee63 | http_access | method=GET | path=/api/logs/agent | status=200 | duration_ms=151.1
+INFO:     127.0.0.1:57080 - "GET /api/logs/agent?trace_id=003c397f-84c1-5d99-ba30-3b2dbf8f8cfe&page=1&page_size=20 HTTP/1.1" 200 OK
+2026-09-16 01:01:59,025 | INFO | app.api.middleware | trace_id=9ccba55e9b9a4b8bb557253bf56d94cc | http_access | method=GET | path=/api/logs/trace/003c397f-84c1-5d99-ba30-3b2dbf8f8cfe | status=200 | duration_ms=253.8
+INFO:     127.0.0.1:57080 - "GET /api/logs/trace/003c397f-84c1-5d99-ba30-3b2dbf8f8cfe HTTP/1.1" 200 OK
+2026-09-16 01:01:59,312 | INFO | app.api.middleware | trace_id=edcb7b4d9d5d4ef6ab6f11e416e03e58 | http_access | method=GET | path=/api/audits/stats | status=200 | duration_ms=284.7
+INFO:     127.0.0.1:57080 - "GET /api/audits/stats HTTP/1.1" 200 OK
+2026-09-16 01:01:59,534 | INFO | app.api.middleware | trace_id=05e5859eb8854b159cf020489628b473 | http_access | method=GET | path=/api/templates | status=200 | duration_ms=220.7
+INFO:     127.0.0.1:57080 - "GET /api/templates?page=1&page_size=10 HTTP/1.1" 200 OK
+2026-09-16 01:01:59,844 | INFO | app.api.middleware | trace_id=eee5ef93d2384caf8f9adaa3b858a105 | http_access | method=GET | path=/api/standards | status=200 | duration_ms=308.6
+INFO:     127.0.0.1:57080 - "GET /api/standards?keyword=GBZ&page=1&page_size=10 HTTP/1.1" 200 OK
+2026-09-16 01:01:59,949 | INFO | app.api.middleware | trace_id=fe1611d2ebe042c4b485b5b2f15cc148 | http_access | method=GET | path=/api/templates/6383949d-aca8-448e-8645-360cc950a5ad | status=200 | duration_ms=103.6
+INFO:     127.0.0.1:57080 - "GET /api/templates/6383949d-aca8-448e-8645-360cc950a5ad HTTP/1.1" 200 OK
+2026-09-16 01:02:00,178 | INFO | app.services.llm_extract_service | trace_id=466684ee8d734435b1c158c2fcd8d6ba | llm_extract_done | values=0 | tables=0 | provider=default | mode=text
+2026-09-16 01:02:00,178 | INFO | app.services.confidence_service | trace_id=466684ee8d734435b1c158c2fcd8d6ba | confidence_computed | score=0.855 strategy=sampling_review missing=2
+2026-09-16 01:02:00,241 | INFO | app.services.form_generation_service | trace_id=466684ee8d734435b1c158c2fcd8d6ba | template_filled | template_id=6383949d-aca8-448e-8645-360cc950a5ad | result_id=f99d8faa-12b7-465b-905c-cc7a704d17de | confidence=0.855 | strategy=sampling_review
+2026-09-16 01:02:00,261 | INFO | app.api.middleware | trace_id=466684ee8d734435b1c158c2fcd8d6ba | http_access | method=POST | path=/api/templates/6383949d-aca8-448e-8645-360cc950a5ad/fill | status=200 | duration_ms=310.6
+INFO:     127.0.0.1:57080 - "POST /api/templates/6383949d-aca8-448e-8645-360cc950a5ad/fill HTTP/1.1" 200 OK
+2026-09-16 01:02:00,415 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_created | report_id=98de44c1-2211-4637-b1bd-3615c10db563 | type=detection_report | format=pdf
+2026-09-16 01:02:00,456 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_batch_item_created | task_id=53eb3db8-92ff-57fa-b988-ca70c56702e8 | report_id=98de44c1-2211-4637-b1bd-3615c10db563
+2026-09-16 01:02:00,545 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_created | report_id=505d6d4c-857e-47c5-8be5-7a64f0a05535 | type=detection_report | format=pdf
+2026-09-16 01:02:00,592 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_batch_item_created | task_id=2c7027f6-1ae9-5991-85c7-08e68ce667e3 | report_id=505d6d4c-857e-47c5-8be5-7a64f0a05535
+2026-09-16 01:02:00,592 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_batch_created | total=2 | ok=2 | failed=0
+2026-09-16 01:02:00,622 | INFO | app.api.middleware | trace_id=97139ed2dea84805a03249d4c292a3d2 | http_access | method=POST | path=/api/reports/batch | status=200 | duration_ms=359.6
+INFO:     127.0.0.1:57080 - "POST /api/reports/batch HTTP/1.1" 200 OK
+2026-09-16 01:02:00,721 | WARNING | app.api.routes.reports | trace_id=1c909eae27de4ffd9f2566ece331e703 | report_compliance_summary_failed | error=name 'compliance_service' is not defined
+2026-09-16 01:02:00,722 | INFO | app.api.middleware | trace_id=1c909eae27de4ffd9f2566ece331e703 | http_access | method=GET | path=/api/reports/98de44c1-2211-4637-b1bd-3615c10db563 | status=200 | duration_ms=97.0
+INFO:     127.0.0.1:57080 - "GET /api/reports/98de44c1-2211-4637-b1bd-3615c10db563 HTTP/1.1" 200 OK
+2026-09-16 01:02:00,815 | INFO | app.services.compliance_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | compliance_checked | report_id=505d6d4c-857e-47c5-8be5-7a64f0a05535 | task_id=2c7027f6-1ae9-5991-85c7-08e68ce667e3 | passed=False | types=['content', 'signature'] | persisted=False
+2026-09-16 01:02:00,826 | INFO | app.services.compliance_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | compliance_checked | report_id=98de44c1-2211-4637-b1bd-3615c10db563 | task_id=53eb3db8-92ff-57fa-b988-ca70c56702e8 | passed=False | types=['content', 'signature'] | persisted=False
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:02:00,879 | WARNING | app.core.pdf_renderer | trace_id=97139ed2dea84805a03249d4c292a3d2 | pdf_renderer_fallback | reason=cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+2026-09-16 01:02:00,880 | INFO | app.core.pdf_renderer | trace_id=97139ed2dea84805a03249d4c292a3d2 | pdf_rendered_by_fallback | path=./data/reports\505d6d4c-857e-47c5-8be5-7a64f0a05535.pdf | lines=36
+2026-09-16 01:02:00,916 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_generated | report_id=505d6d4c-857e-47c5-8be5-7a64f0a05535 | format=pdf | renderer=fallback | size=1876
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:02:00,927 | WARNING | app.core.pdf_renderer | trace_id=97139ed2dea84805a03249d4c292a3d2 | pdf_renderer_fallback | reason=cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+2026-09-16 01:02:00,927 | INFO | app.core.pdf_renderer | trace_id=97139ed2dea84805a03249d4c292a3d2 | pdf_rendered_by_fallback | path=./data/reports\98de44c1-2211-4637-b1bd-3615c10db563.pdf | lines=36
+2026-09-16 01:02:00,951 | INFO | app.services.report_service | trace_id=97139ed2dea84805a03249d4c292a3d2 | report_generated | report_id=98de44c1-2211-4637-b1bd-3615c10db563 | format=pdf | renderer=fallback | size=1866
+2026-09-16 01:02:02,834 | WARNING | app.api.routes.reports | trace_id=57956b4290334ebc91aff9d15c6b8618 | report_compliance_summary_failed | error=name 'compliance_service' is not defined
+2026-09-16 01:02:02,836 | INFO | app.api.middleware | trace_id=57956b4290334ebc91aff9d15c6b8618 | http_access | method=GET | path=/api/reports/98de44c1-2211-4637-b1bd-3615c10db563 | status=200 | duration_ms=111.4
+INFO:     127.0.0.1:57080 - "GET /api/reports/98de44c1-2211-4637-b1bd-3615c10db563 HTTP/1.1" 200 OK
+2026-09-16 01:02:02,955 | INFO | app.core.export_renderer | trace_id=063e07cd0c4b4c2f90156848b316b6d8 | xlsx_rendered | path=./data/reports\f99d8faa-12b7-465b-905c-cc7a704d17de.xlsx
+2026-09-16 01:02:02,962 | INFO | app.api.middleware | trace_id=063e07cd0c4b4c2f90156848b316b6d8 | http_access | method=GET | path=/api/ai-results/f99d8faa-12b7-465b-905c-cc7a704d17de/download | status=200 | duration_ms=125.4
+INFO:     127.0.0.1:57080 - "GET /api/ai-results/f99d8faa-12b7-465b-905c-cc7a704d17de/download?format=xlsx HTTP/1.1" 200 OK
+2026-09-16 01:02:30,729 | WARNING | app.api.routes.reports | trace_id=a35f76cd10374072864e2b17e6a1607c | report_compliance_summary_failed | error=name 'compliance_service' is not defined
+2026-09-16 01:02:30,730 | INFO | app.api.middleware | trace_id=a35f76cd10374072864e2b17e6a1607c | http_access | method=GET | path=/api/reports/98de44c1-2211-4637-b1bd-3615c10db563 | status=200 | duration_ms=104.0
+INFO:     127.0.0.1:57118 - "GET /api/reports/98de44c1-2211-4637-b1bd-3615c10db563 HTTP/1.1" 200 OK

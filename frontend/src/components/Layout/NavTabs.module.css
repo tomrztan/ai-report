@@ -1,0 +1,92 @@
+/* ===== Web 端水平多标签页导航条（Siemens iX 工业风） =====
+ * 白底 + 1px 下边框；选中页签 = 浅青底 + 青色下划线指示条 + 文字级青（对齐强调色系）。 */
+
+.tabsBar {
+  flex-shrink: 0;
+  background: var(--ix-color-bg-surface);
+  border-bottom: 1px solid var(--ix-color-border);
+  padding: 6px 12px 0;
+}
+
+/* tab 过多时横向滚动，不换行；隐藏滚动条（滚轮/拖动仍可滚动） */
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 200px;
+  padding: 7px 10px;
+  font-size: var(--ix-font-size-sm);
+  color: var(--ix-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--ix-radius-xs) var(--ix-radius-xs) 0 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab:hover {
+  background: var(--ix-color-bg-subtle);
+  color: var(--ix-text-primary);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--ix-color-accent-bg);
+  border-bottom-color: var(--ix-color-accent);
+  color: var(--ix-color-accent-text);
+  font-weight: var(--ix-font-weight-medium);
+}
+
+.tabIcon {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--ix-font-size-sm);
+}
+
+.tabLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 关闭按钮：默认淡显，hover 页签时加深 */
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--ix-radius-xs);
+  font-size: 10px;
+  color: var(--ix-text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: var(--ix-color-border);
+  color: var(--ix-text-primary);
+}
+
+.tabActive .closeBtn {
+  color: var(--ix-color-accent-text);
+}
+
+.tabActive .closeBtn:hover {
+  background: #d0e8e8;
+  color: #00454c;
+}

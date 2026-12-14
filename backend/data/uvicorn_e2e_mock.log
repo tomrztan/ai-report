@@ -1,0 +1,143 @@
+D:\AI\project\ai-report\backend\app\models\intelligence.py:85: SAWarning: Setting passive_deletes on relationship() while also setting viewonly=True does not make sense, as a viewonly=True relationship does not perform persistence operations. This configuration may raise an error in a future release.
+  thinking_records: Mapped[list["ThinkingRecord"]] = relationship(
+D:\AI\project\ai-report\backend\app\models\ops.py:67: SAWarning: Setting passive_deletes on relationship() while also setting viewonly=True does not make sense, as a viewonly=True relationship does not perform persistence operations. This configuration may raise an error in a future release.
+  annotations: Mapped[list["Annotation"]] = relationship(
+D:\AI\project\ai-report\backend\app\schemas\business.py:46: UserWarning: Field name "schema_json" in "TemplateCreate" shadows an attribute in parent "BaseModel"
+  class TemplateCreate(BaseModel):
+D:\AI\project\ai-report\backend\app\schemas\business.py:64: UserWarning: Field name "schema_json" in "TemplateUpdate" shadows an attribute in parent "BaseModel"
+  class TemplateUpdate(BaseModel):
+2026-09-16 01:35:46,751 | WARNING | app.main | trace_id=- | cors_wildcard_ignored_use_explicit_origins | fallback=['http://localhost:5173']
+2026-09-16 01:35:46,927 | INFO | app.main | trace_id=- | application_created | version=0.1.0 | auth_enabled=False | cors_origins=['http://localhost:5173']
+INFO:     Started server process [36132]
+INFO:     Waiting for application startup.
+2026-09-16 01:35:46,928 | INFO | app.api.middleware | trace_id=- | application_starting | version=0.1.0 | llm_mode=mock
+2026-09-16 01:35:47,011 | INFO | app.db | trace_id=- | database_engine_created | dialect=postgresql
+2026-09-16 01:35:47,904 | INFO | app.db | trace_id=- | database_schema_ready | dialect=postgresql
+2026-09-16 01:35:48,124 | INFO | seeds.runner | trace_id=- | seed_templates_done | created=0 | skipped=5
+2026-09-16 01:35:48,486 | INFO | seeds.c331_templates | trace_id=- | c331_templates_built | count=10
+2026-09-16 01:35:48,658 | INFO | seeds.runner | trace_id=- | seed_c331_templates_done | created=0 | skipped=10
+2026-09-16 01:35:48,759 | INFO | seeds.runner | trace_id=- | seed_prompts_done | created=0 | skipped=5
+2026-09-16 01:35:51,696 | INFO | seeds.runner | trace_id=- | seed_standard_limits_done | created=0 | skipped=163
+2026-09-16 01:35:51,934 | INFO | seeds.runner | trace_id=- | seed_archive_checklist_done | created=0 | skipped=12
+2026-09-16 01:35:53,643 | INFO | seeds.runner | trace_id=- | seed_template_versions_done | created=0 | skipped=45
+2026-09-16 01:35:53,778 | INFO | seeds.runner | trace_id=- | seed_model_baseline_done | created=0 | skipped=5
+2026-09-16 01:35:53,839 | INFO | app.core.vector_store | trace_id=- | vector_store_ready | mode=local
+2026-09-16 01:35:53,839 | INFO | app.api.middleware | trace_id=- | vector_store_mode | mode=local
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:35:54,244 | INFO | app.api.middleware | trace_id=c40009e39084402babdb879cf69a7608 | http_access | method=GET | path=/health | status=200 | duration_ms=312.6
+INFO:     127.0.0.1:50466 - "GET /health HTTP/1.1" 200 OK
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:36:03,812 | INFO | app.api.middleware | trace_id=d4287df0201549b0b7233853b9251d67 | http_access | method=GET | path=/health | status=200 | duration_ms=121.8
+INFO:     127.0.0.1:50509 - "GET /health HTTP/1.1" 200 OK
+2026-09-16 01:36:04,005 | INFO | app.api.middleware | trace_id=fde933b903dd4235973bf1aca782bbfa | http_access | method=GET | path=/api/templates | status=200 | duration_ms=191.5
+INFO:     127.0.0.1:50509 - "GET /api/templates?page=1&page_size=50 HTTP/1.1" 200 OK
+2026-09-16 01:36:04,161 | INFO | app.api.middleware | trace_id=1aaba4a5372341ab9925e81c6972ebe7 | http_access | method=GET | path=/api/templates/a13116a1-7dae-45df-8a27-bf0b57bf13a3 | status=200 | duration_ms=153.8
+INFO:     127.0.0.1:50509 - "GET /api/templates/a13116a1-7dae-45df-8a27-bf0b57bf13a3 HTTP/1.1" 200 OK
+2026-09-16 01:36:04,259 | INFO | app.api.middleware | trace_id=51fcabf7d0cb4507b9dc80c5a5d5806f | http_access | method=GET | path=/api/templates/a13116a1-7dae-45df-8a27-bf0b57bf13a3 | status=200 | duration_ms=97.2
+INFO:     127.0.0.1:50509 - "GET /api/templates/a13116a1-7dae-45df-8a27-bf0b57bf13a3 HTTP/1.1" 200 OK
+2026-09-16 01:36:04,359 | INFO | app.api.middleware | trace_id=ef68251152e947648703a6e5dba08d66 | http_access | method=GET | path=/api/templates/a5e17323-af9b-4653-9617-d51da3fb5dd7 | status=200 | duration_ms=98.5
+INFO:     127.0.0.1:50509 - "GET /api/templates/a5e17323-af9b-4653-9617-d51da3fb5dd7 HTTP/1.1" 200 OK
+2026-09-16 01:36:04,438 | INFO | app.api.middleware | trace_id=89b1956f39124c96b89df76454f588e9 | http_access | method=GET | path=/api/templates/a5e17323-af9b-4653-9617-d51da3fb5dd7 | status=200 | duration_ms=77.2
+INFO:     127.0.0.1:50509 - "GET /api/templates/a5e17323-af9b-4653-9617-d51da3fb5dd7 HTTP/1.1" 200 OK
+2026-09-16 01:36:04,681 | INFO | app.services.material_service | trace_id=b0e45d7cbe0043a7a0eacda512f79b39 | materials_uploaded | batch_id=a1db0ba7-1ce2-4ed4-b174-dad129e77c98 | count=1 | ok=1 | failed=0
+2026-09-16 01:36:04,698 | INFO | app.api.middleware | trace_id=b0e45d7cbe0043a7a0eacda512f79b39 | http_access | method=POST | path=/api/materials | status=200 | duration_ms=150.8
+INFO:     127.0.0.1:50509 - "POST /api/materials HTTP/1.1" 200 OK
+2026-09-16 01:36:04,897 | INFO | app.api.middleware | trace_id=24e3dd88a1bd4940873ecadfcd8e9b30 | http_access | method=POST | path=/api/materials/7ee9f3e8-3cab-4fcc-8820-6706abd31dda/parse | status=200 | duration_ms=197.7
+INFO:     127.0.0.1:50509 - "POST /api/materials/7ee9f3e8-3cab-4fcc-8820-6706abd31dda/parse HTTP/1.1" 200 OK
+2026-09-16 01:36:04,999 | INFO | app.api.middleware | trace_id=c5d2470765dc4f0c845644e103714957 | http_access | method=GET | path=/api/materials/7ee9f3e8-3cab-4fcc-8820-6706abd31dda | status=200 | duration_ms=101.3
+INFO:     127.0.0.1:50509 - "GET /api/materials/7ee9f3e8-3cab-4fcc-8820-6706abd31dda HTTP/1.1" 200 OK
+2026-09-16 01:36:05,175 | INFO | app.services.material_service | trace_id=24e3dd88a1bd4940873ecadfcd8e9b30 | material_parsed | material_id=7ee9f3e8-3cab-4fcc-8820-6706abd31dda | splits=7 | chars=220
+2026-09-16 01:36:06,603 | INFO | app.api.middleware | trace_id=ed359edf34dd4b139771e34d79b3f04d | http_access | method=GET | path=/api/materials/7ee9f3e8-3cab-4fcc-8820-6706abd31dda | status=200 | duration_ms=101.3
+INFO:     127.0.0.1:50509 - "GET /api/materials/7ee9f3e8-3cab-4fcc-8820-6706abd31dda HTTP/1.1" 200 OK
+2026-09-16 01:36:06,755 | INFO | app.api.middleware | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | http_access | method=POST | path=/api/agent/chat | status=200 | duration_ms=150.3
+INFO:     127.0.0.1:50509 - "POST /api/agent/chat HTTP/1.1" 200 OK
+2026-09-16 01:36:07,338 | INFO | app.services.llm_extract_service | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | llm_extract_tables_from_fragments | batches=1 | tables=0 | rows={}
+2026-09-16 01:36:07,338 | INFO | app.services.llm_extract_service | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | llm_extract_done | values=0 | tables=0 | provider=default | mode=structured
+2026-09-16 01:36:07,474 | INFO | app.services.confidence_service | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | confidence_computed | score=0.8316 strategy=manual_review missing=5
+2026-09-16 01:36:07,474 | WARNING | app.agents.workers.auditor | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | confidence_capped_for_missing_required | session=ba818ad9f00d4d85b674239c280050ee | missing=7 | score=0.8316
+2026-09-16 01:36:07,548 | INFO | app.agents.workers.auditor | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | manual_review_required | session=ba818ad9f00d4d85b674239c280050ee | score=0.8316
+2026-09-16 01:36:07,775 | INFO | app.services.form_generation_service | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | state_result_persisted | result_id=fa53ec6d-20b2-4e56-a36b-5db89885e9d7 | strategy=manual_review | score=0.8316
+2026-09-16 01:36:07,806 | INFO | app.agents.graph | trace_id=d66148ee91c34cbfb5ae8681896d6cc8 | graph_run_finished | session=ba818ad9f00d4d85b674239c280050ee | duration_ms=1020 | score=0.8316 | strategy=manual_review
+2026-09-16 01:36:07,978 | INFO | app.api.middleware | trace_id=cf940247569e4701957dd209bdabac5c | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=154.7
+INFO:     127.0.0.1:50509 - "GET /api/logs/llm?trace_id=d66148ee91c34cbfb5ae8681896d6cc8&page=1&page_size=1 HTTP/1.1" 200 OK
+
+-----
+
+WeasyPrint could not import some external libraries. Please carefully follow the installation steps before reporting an issue:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting 
+
+-----
+
+2026-09-16 01:36:08,141 | WARNING | app.core.pdf_renderer | trace_id=c6ce1324cbc740e395e1f8f936c03428 | pdf_renderer_fallback | reason=cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'
+2026-09-16 01:36:08,142 | INFO | app.core.pdf_renderer | trace_id=c6ce1324cbc740e395e1f8f936c03428 | pdf_rendered_by_fallback | path=./data/reports\fa53ec6d-20b2-4e56-a36b-5db89885e9d7.pdf | lines=19
+2026-09-16 01:36:08,144 | INFO | app.api.middleware | trace_id=c6ce1324cbc740e395e1f8f936c03428 | http_access | method=GET | path=/api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/download | status=200 | duration_ms=164.2
+INFO:     127.0.0.1:50509 - "GET /api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/download?format=pdf HTTP/1.1" 200 OK
+2026-09-16 01:36:08,269 | INFO | app.core.export_renderer | trace_id=6003b163ed224652bbb24d5be5bd843a | docx_rendered | path=./data/reports\fa53ec6d-20b2-4e56-a36b-5db89885e9d7.docx
+2026-09-16 01:36:08,278 | INFO | app.api.middleware | trace_id=6003b163ed224652bbb24d5be5bd843a | http_access | method=GET | path=/api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/download | status=200 | duration_ms=132.3
+INFO:     127.0.0.1:50509 - "GET /api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/download?format=docx HTTP/1.1" 200 OK
+2026-09-16 01:36:08,387 | INFO | app.core.export_renderer | trace_id=835cd12ce49540dba156552b85380e1e | xlsx_rendered | path=./data/reports\fa53ec6d-20b2-4e56-a36b-5db89885e9d7.xlsx
+2026-09-16 01:36:08,394 | INFO | app.api.middleware | trace_id=835cd12ce49540dba156552b85380e1e | http_access | method=GET | path=/api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/download | status=200 | duration_ms=114.3
+INFO:     127.0.0.1:50509 - "GET /api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/download?format=xlsx HTTP/1.1" 200 OK
+2026-09-16 01:36:08,508 | INFO | app.api.middleware | trace_id=7ce38d1542974b1fa4259e0996f0cea2 | http_access | method=GET | path=/api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7 | status=200 | duration_ms=112.0
+INFO:     127.0.0.1:50509 - "GET /api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7 HTTP/1.1" 200 OK
+2026-09-16 01:36:08,651 | INFO | app.services.form_generation_service | trace_id=ab15529ed591437eb0b7c883f3eaec19 | override_intents_parsed | fields=['sampler']
+2026-09-16 01:36:08,753 | INFO | app.services.llm_extract_service | trace_id=ab15529ed591437eb0b7c883f3eaec19 | llm_extract_done | values=0 | tables=0 | provider=default | mode=text
+2026-09-16 01:36:08,754 | INFO | app.services.confidence_service | trace_id=ab15529ed591437eb0b7c883f3eaec19 | confidence_computed | score=0.7689 strategy=manual_review missing=4
+2026-09-16 01:36:08,810 | INFO | app.services.form_generation_service | trace_id=ab15529ed591437eb0b7c883f3eaec19 | result_refilled | result_id=fa53ec6d-20b2-4e56-a36b-5db89885e9d7 | filled=1 | appended_rows=0 | skipped=0 | confidence=0.7689 | strategy=manual_review | trace_id=ab15529ed591437eb0b7c883f3eaec19
+2026-09-16 01:36:08,826 | INFO | app.api.routes.agent | trace_id=ab15529ed591437eb0b7c883f3eaec19 | result_refill_done | result_id=fa53ec6d-20b2-4e56-a36b-5db89885e9d7 | filled=1 | appended_rows=0 | trace_id=ab15529ed591437eb0b7c883f3eaec19
+2026-09-16 01:36:08,826 | INFO | app.api.middleware | trace_id=ab15529ed591437eb0b7c883f3eaec19 | http_access | method=POST | path=/api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/refill | status=200 | duration_ms=316.2
+INFO:     127.0.0.1:50509 - "POST /api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7/refill HTTP/1.1" 200 OK
+2026-09-16 01:36:09,292 | INFO | app.api.middleware | trace_id=37070f885a274bacb5ee5c6540d1413e | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=93.6
+INFO:     127.0.0.1:50509 - "GET /api/logs/llm?trace_id=d66148ee91c34cbfb5ae8681896d6cc8&page=1&page_size=1 HTTP/1.1" 200 OK
+2026-09-16 01:36:09,393 | INFO | app.api.middleware | trace_id=fa52c39b0e2d475a97a28af63dd9fa14 | http_access | method=GET | path=/api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7 | status=200 | duration_ms=99.3
+INFO:     127.0.0.1:50509 - "GET /api/ai-results/fa53ec6d-20b2-4e56-a36b-5db89885e9d7 HTTP/1.1" 200 OK
+2026-09-16 01:36:09,522 | INFO | app.services.confidence_service | trace_id=54bcfea813464c6ba4fddcabc9add376 | confidence_computed | score=0.7764 strategy=manual_review missing=4
+2026-09-16 01:36:09,523 | INFO | app.services.form_generation_service | trace_id=54bcfea813464c6ba4fddcabc9add376 | confidence_recomputed_after_edit | edited=1 | score=0.7764 | strategy=manual_review
+2026-09-16 01:36:09,625 | INFO | app.api.routes.agent | trace_id=54bcfea813464c6ba4fddcabc9add376 | session_result_submitted | session=ba818ad9f00d4d85b674239c280050ee | result_id=fa53ec6d-20b2-4e56-a36b-5db89885e9d7 | edited_fields=1 | edited_tables=0 | confidence=0.7764 | strategy=manual_review
+2026-09-16 01:36:09,625 | INFO | app.api.middleware | trace_id=54bcfea813464c6ba4fddcabc9add376 | http_access | method=POST | path=/api/agent/sessions/ba818ad9f00d4d85b674239c280050ee/submit | status=200 | duration_ms=231.1
+INFO:     127.0.0.1:50509 - "POST /api/agent/sessions/ba818ad9f00d4d85b674239c280050ee/submit HTTP/1.1" 200 OK
+2026-09-16 01:36:09,949 | INFO | app.api.middleware | trace_id=93ff84e360fc40209443eecf05f98a59 | http_access | method=POST | path=/api/agent/chat | status=200 | duration_ms=136.4
+INFO:     127.0.0.1:50509 - "POST /api/agent/chat HTTP/1.1" 200 OK
+2026-09-16 01:36:10,494 | INFO | app.services.llm_extract_service | trace_id=93ff84e360fc40209443eecf05f98a59 | llm_extract_tables_from_fragments | batches=1 | tables=0 | rows={}
+2026-09-16 01:36:10,494 | INFO | app.services.llm_extract_service | trace_id=93ff84e360fc40209443eecf05f98a59 | llm_extract_done | values=0 | tables=0 | provider=default | mode=structured
+2026-09-16 01:36:10,700 | INFO | app.services.llm_extract_service | trace_id=93ff84e360fc40209443eecf05f98a59 | llm_extract_tables_from_fragments | batches=1 | tables=0 | rows={}
+2026-09-16 01:36:10,700 | INFO | app.services.llm_extract_service | trace_id=93ff84e360fc40209443eecf05f98a59 | llm_extract_done | values=0 | tables=0 | provider=default | mode=structured
+2026-09-16 01:36:10,700 | INFO | app.agents.workers.form_filler | trace_id=93ff84e360fc40209443eecf05f98a59 | field_mapping_multi | templates=2
+2026-09-16 01:36:10,739 | INFO | app.agents.workers.form_filler | trace_id=93ff84e360fc40209443eecf05f98a59 | data_filling_multi | templates=2
+2026-09-16 01:36:10,769 | INFO | app.agents.workers.form_filler | trace_id=93ff84e360fc40209443eecf05f98a59 | form_generation_multi | templates=2
+2026-09-16 01:36:10,840 | INFO | app.services.confidence_service | trace_id=93ff84e360fc40209443eecf05f98a59 | confidence_computed | score=0.8316 strategy=manual_review missing=5
+2026-09-16 01:36:10,840 | INFO | app.services.confidence_service | trace_id=93ff84e360fc40209443eecf05f98a59 | confidence_computed | score=0.8113 strategy=manual_review missing=8
+2026-09-16 01:36:10,840 | INFO | app.agents.workers.auditor | trace_id=93ff84e360fc40209443eecf05f98a59 | confidence_multi | templates=2 | first_score=0.8316
+2026-09-16 01:36:10,871 | INFO | app.agents.workers.auditor | trace_id=93ff84e360fc40209443eecf05f98a59 | review_routing_multi | templates=2 | first=manual_review
+2026-09-16 01:36:10,906 | INFO | app.agents.workers.auditor | trace_id=93ff84e360fc40209443eecf05f98a59 | manual_review_required | session=dc3b75ba3a5849c6ac1d4ce5cdba4be8 | score=0.8316
+2026-09-16 01:36:11,068 | INFO | app.services.form_generation_service | trace_id=93ff84e360fc40209443eecf05f98a59 | state_result_persisted | result_id=10c9ba37-91f3-47fc-9fbe-6914d5795e4f | strategy=manual_review | score=0.8316
+2026-09-16 01:36:11,143 | INFO | app.services.form_generation_service | trace_id=93ff84e360fc40209443eecf05f98a59 | state_result_persisted | result_id=eba8aadb-e27c-4533-8b94-74467daea529 | strategy=manual_review | score=0.8113
+2026-09-16 01:36:11,143 | INFO | app.agents.graph | trace_id=93ff84e360fc40209443eecf05f98a59 | multi_finalize_done | session=dc3b75ba3a5849c6ac1d4ce5cdba4be8 | results=2
+2026-09-16 01:36:11,173 | INFO | app.agents.graph | trace_id=93ff84e360fc40209443eecf05f98a59 | graph_run_finished | session=dc3b75ba3a5849c6ac1d4ce5cdba4be8 | duration_ms=1194 | score=0.8316 | strategy=manual_review
+2026-09-16 01:36:11,546 | INFO | app.api.middleware | trace_id=ce8af3b5c26b489d950783c9665091ff | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=149.9
+INFO:     127.0.0.1:50509 - "GET /api/logs/llm?trace_id=93ff84e360fc40209443eecf05f98a59&page=1&page_size=1 HTTP/1.1" 200 OK
+2026-09-16 01:36:11,663 | INFO | app.api.middleware | trace_id=ebf63115f348416287bafe3c1340b37c | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=116.0
+INFO:     127.0.0.1:50509 - "GET /api/logs/llm?trace_id=d66148ee91c34cbfb5ae8681896d6cc8&page=1&page_size=1 HTTP/1.1" 200 OK
+2026-09-16 01:36:11,758 | INFO | app.api.middleware | trace_id=9303d4b9859b4b2dafb6ffcb99ee89b8 | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=93.5
+INFO:     127.0.0.1:50509 - "GET /api/logs/llm?trace_id=d66148ee91c34cbfb5ae8681896d6cc8&page=1&page_size=1 HTTP/1.1" 200 OK
+2026-09-16 01:36:11,856 | INFO | app.api.middleware | trace_id=6a59c761288743b6b55b3148207b1a11 | http_access | method=GET | path=/api/logs/llm | status=200 | duration_ms=95.9
+INFO:     127.0.0.1:50509 - "GET /api/logs/llm?trace_id=93ff84e360fc40209443eecf05f98a59&page=1&page_size=1 HTTP/1.1" 200 OK

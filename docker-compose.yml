@@ -1,0 +1,140 @@
+# =============================================================================
+# 职业卫生智能管理系统 —— Docker Compose 编排
+# -----------------------------------------------------------------------------
+# 服务拓扑：frontend(nginx:80) → backend(uvicorn:8000) → postgres(15)
+# 可选服务（profile 启用）：redis；milvus/chroma、ollama 见文末注释块
+#
+# 启动：cp .env.example .env && docker compose up -d --build
+# 验证：curl -s http://localhost:8080/health   （期望 code=0, data.status=ok）
+#
+# 安全红线：
+#   * 所有凭证只经 `.env` 注入（env_file / environment），不写入镜像
+#     （backend/.dockerignore、frontend/.dockerignore 均已排除 .env）；
+#   * `JWT_SECRET` 在 compose 部署下为必填（:? 语法），缺失即拒绝启动；
+#   * `AUTH_ENABLED` 默认 true（P0 复验放行条件），本地开发如需关闭请在 .env 显式置 false。
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------- 数据库 ---
+  postgres:
+    image: postgres:15-alpine
+    container_name: oh-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: '${POSTGRES_DB:-oh_report}'
+      POSTGRES_USER: '${POSTGRES_USER:-oh_report}'
+      POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:?请在 .env 中配置 POSTGRES_PASSWORD（不硬编码、不提交）}'
+      TZ: '${TZ:-Asia/Shanghai}'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-oh_report} -d ${POSTGRES_DB:-oh_report}']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    # 默认不向宿主机暴露 5432（仅 compose 内网访问）；确需外部连接时再打开并限制来源 IP
+    # ports:
+    #   - '127.0.0.1:5432:5432'
+
+  # ---------------------------------------------------------------- 后端 ----
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: oh-backend:latest
+    container_name: oh-backend
+    restart: unless-stopped
+    # .env 提供业务配置与密钥（LLM_API_KEY / LABEL_STUDIO_TOKEN 等）；extra=ignore，多余变量无副作用
+    env_file:
+      - .env
+    environment:
+      # 覆盖 .env 中的 DATABASE_URL（compose 内网主机名 postgres，优先级高于 env_file）
+      DATABASE_URL: 'postgresql+asyncpg://${POSTGRES_USER:-oh_report}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-oh_report}'
+      # 生产红线：容器部署默认强制鉴权 + 显式密钥（config.py 校验器缺失即启动失败）
+      AUTH_ENABLED: '${AUTH_ENABLED:-true}'
+      JWT_SECRET: '${JWT_SECRET:?请在 .env 中配置强随机 JWT_SECRET（openssl rand -hex 32）}'
+      # 浏览器直连后端（不走 nginx）时的跨域白名单；走 nginx 同源访问时不触发 CORS
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:5173","http://localhost:8080"]}'
+      # 容器内路径（与下方卷挂载一一对应，保证资料/报告持久化）
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      REPORT_DIR: /app/data/reports
+      LOG_LEVEL: '${LOG_LEVEL:-INFO}'
+      LLM_MODE: '${LLM_MODE:-auto}'
+      VECTOR_DB_TYPE: '${VECTOR_DB_TYPE:-auto}'
+      REDIS_URL: '${REDIS_URL:-}'
+    volumes:
+      - uploads:/app/data/uploads
+      - reports:/app/data/reports
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '${BACKEND_PORT:-8000}:8000'
+
+  # ---------------------------------------------------------------- 前端 ----
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # VITE_* 属编译期公开变量（打进 JS 包），禁止注入任何服务端密钥；
+        # 默认留空走同源 /api 相对路径，认证凭证可在页面右上角运行时录入
+        VITE_API_BASE_URL: '${VITE_API_BASE_URL:-}'
+        VITE_API_KEY: '${VITE_API_KEY:-}'
+        VITE_AUTH_TOKEN: '${VITE_AUTH_TOKEN:-}'
+    image: oh-frontend:latest
+    container_name: oh-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '${FRONTEND_PORT:-8080}:80'
+
+  # ------------------------------------------------- 可选：Redis（profile）--
+  # 启用：docker compose --profile redis up -d，并在 .env 设 REDIS_URL=redis://redis:6379/0
+  redis:
+    image: redis:7-alpine
+    container_name: oh-redis
+    restart: unless-stopped
+    profiles: ['redis']
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
+  uploads:
+  reports:
+  redisdata:
+
+# =============================================================================
+# 可选：向量库（按需二选一，默认 VECTOR_DB_TYPE=auto 使用内置本地降级实现）
+# -----------------------------------------------------------------------------
+# A) Chroma（轻量，单容器）：
+#   chroma:
+#     image: chromadb/chroma:0.4.24
+#     volumes: [chromadata:/chroma/chroma]
+#     ports: ['127.0.0.1:8001:8000']
+#   .env：VECTOR_DB_TYPE=chroma、VECTOR_DB_URL=http://chroma:8000
+#   volumes 追加：chromadata
+#
+# B) Milvus Standalone（需 etcd + minio，资源占用较高，建议生产独立部署后仅填地址）：
+#   .env：VECTOR_DB_TYPE=chroma、VECTOR_DB_URL=http://<milvus-host>:19530
+#   （应用侧经 Milvus 兼容端点访问，详见 docs/部署手册.md「向量库」小节）
+#
+# 可选：Ollama（LLM 本地 fallback）
+#   ollama:
+#     image: ollama/ollama:latest
+#     volumes: [ollamadata:/root/.ollama]
+#     ports: ['127.0.0.1:11434:11434']
+#   .env：LLM_FALLBACK_URL=http://ollama:11434/v1、LLM_FALLBACK_MODEL=qwen2.5:7b-instruct
+#   volumes 追加：ollamadata
+# =============================================================================

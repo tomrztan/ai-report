@@ -1,0 +1,10 @@
+# 构建上下文瘦身（不把本地依赖与产物带进镜像）
+node_modules/
+dist/
+.git/
+*.log
+.env
+.env.*
+!.env.production
+.vscode/
+coverage/

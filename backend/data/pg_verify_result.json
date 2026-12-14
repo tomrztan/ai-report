@@ -1,0 +1,122 @@
+{
+  "all_passed": true,
+  "results": [
+    {
+      "step": 1,
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "elapsed_ms": 185.3,
+      "passed": true,
+      "assertion": "data.checks.database == up"
+    },
+    {
+      "step": 2,
+      "method": "GET",
+      "path": "/api/detection-tasks?page=1&page_size=20",
+      "status": 200,
+      "elapsed_ms": 170.4,
+      "passed": true,
+      "assertion": "total=598(期望≈598) items=20"
+    },
+    {
+      "step": 3,
+      "method": "GET",
+      "path": "/api/detection-tasks?page=2&page_size=20",
+      "status": 200,
+      "elapsed_ms": 185.6,
+      "passed": true,
+      "assertion": "items=20 无重叠(重叠=0) total=598"
+    },
+    {
+      "step": 4,
+      "method": "GET",
+      "path": "/api/logs/llm?page=1&page_size=20",
+      "status": 200,
+      "elapsed_ms": 195.2,
+      "passed": true,
+      "assertion": "total=5982(期望≈5981) items=20"
+    },
+    {
+      "step": "5a",
+      "method": "GET",
+      "path": "/api/logs/agent?trace_id=003c397f-84c1-5d99-ba30-3b2dbf8f8cfe&page=1&page_size=20",
+      "status": 200,
+      "elapsed_ms": 152.7,
+      "passed": true,
+      "assertion": "trace=003c397f… thinking 联查 total=7"
+    },
+    {
+      "step": "5b",
+      "method": "GET",
+      "path": "/api/logs/trace/003c397f-84c1-5d99-ba30-3b2dbf8f8cfe",
+      "status": 200,
+      "elapsed_ms": 255.5,
+      "passed": true,
+      "assertion": "四表联查命中 {'ai_results': 1, 'audit_logs': 1, 'llm_api_logs': 1, 'thinking_records': 7}"
+    },
+    {
+      "step": 6,
+      "method": "GET",
+      "path": "/api/audits/stats",
+      "status": 200,
+      "elapsed_ms": 286.5,
+      "passed": true,
+      "assertion": "三档均有数据 distribution={'0.0-0.84': 2088, '0.85-0.94': 882, '0.95-1.0': 520} avg=0.7155 total=3490"
+    },
+    {
+      "step": 7,
+      "method": "GET",
+      "path": "/api/templates?page=1&page_size=10",
+      "status": 200,
+      "elapsed_ms": 222.0,
+      "passed": true,
+      "assertion": "items=10 含 GBZ 331 内置模板 10 条"
+    },
+    {
+      "step": 8,
+      "method": "GET",
+      "path": "/api/standards?keyword=GBZ&page=1&page_size=10",
+      "status": 200,
+      "elapsed_ms": 309.8,
+      "passed": true,
+      "assertion": "total=150 命中 GBZ=7"
+    },
+    {
+      "step": 9,
+      "method": "POST",
+      "path": "/api/templates/6383949d-aca8-448e-8645-360cc950a5ad/fill",
+      "status": 200,
+      "elapsed_ms": 312.4,
+      "passed": true,
+      "assertion": "result_id=f99d8faa… confidence=0.855 strategy=sampling_review"
+    },
+    {
+      "step": "10a",
+      "method": "POST",
+      "path": "/api/reports/batch",
+      "status": 200,
+      "elapsed_ms": 361.5,
+      "passed": true,
+      "assertion": "succeeded=2/2 report_ids=['98de44c1', '505d6d4c']"
+    },
+    {
+      "step": "10b",
+      "method": "GET",
+      "path": "/api/reports/98de44c1-2211-4637-b1bd-3615c10db563(轮询)",
+      "status": 200,
+      "elapsed_ms": 0.0,
+      "passed": true,
+      "assertion": "E3 轮询终态=generated renderer=None file_size=1866"
+    },
+    {
+      "step": 11,
+      "method": "GET",
+      "path": "/api/ai-results/f99d8faa-12b7-465b-905c-cc7a704d17de/download?format=xlsx",
+      "status": 200,
+      "elapsed_ms": 127.2,
+      "passed": true,
+      "assertion": "content-type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes=7682"
+    }
+  ]
+}

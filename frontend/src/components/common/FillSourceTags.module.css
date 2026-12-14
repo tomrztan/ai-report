@@ -1,0 +1,14 @@
+/* 填报来源统计标签组（FillSourceTags）：紧凑小号 Tag，紧贴表名/头部排布 */
+.fillSourceTags {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.fillSourceTag {
+  font-size: 11px;
+  line-height: 16px;
+  margin-inline-end: 0;
+  padding-inline: 5px;
+}

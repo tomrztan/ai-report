@@ -1,0 +1,57 @@
+/* 通用页面容器（Siemens iX 工业风：清晰标题层级 + 紧凑留白节奏） */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ix-space-4);
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ix-space-4);
+  flex-wrap: wrap;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ix-space-1);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ix-font-size-xxl);
+  font-weight: var(--ix-font-weight-semibold);
+  color: var(--ix-text-primary);
+  line-height: var(--ix-line-height-md);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--ix-font-size-xs);
+  color: var(--ix-text-secondary);
+  line-height: var(--ix-line-height-md);
+}
+
+.extra {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-space-2);
+  flex-wrap: wrap;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ix-space-3);
+  min-height: 0;
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: var(--ix-font-size-xl);
+  }
+}
